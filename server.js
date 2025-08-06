@@ -8,6 +8,10 @@ dotenv.config();
 const kakaoClientId = process.env.KAKAO_REST_API;
 const redirectUri = `http://localhost:5501`;
 
+const naverClientId = process.env.NAVER_CLIENT_ID;
+const naverClientSecret = process.env.NAVER_CLIENT_SECRET;
+const naverSecret = process.env.NAVER_SECRET;
+
 const app = express();
 
 app.use(
@@ -19,6 +23,7 @@ app.use(
 
 app.use(express.json());
 
+// kakao
 app.post(`/kakao/login`, (req, res) => {
   const { authorizationCode } = req.body;
 
@@ -63,6 +68,37 @@ app.delete(`/kakao/logout`, (req, res) => {
           Authorization: `Bearer ${kakaoAccessToken}`,
         },
       }
+    )
+    .then((response) => res.send(`logout success`));
+});
+
+// naver
+app.post(`/naver/login`, (req, res) => {
+  const { authorizationCode } = req.body;
+
+  axios
+    .post(
+      `https://nid.naver.com/oauth2.0/token?client_id=${naverClientId}&client_secret=${naverClientSecret}&grant_type=authorization_code&state=${naverSecret}&code=${authorizationCode}`
+    )
+    .then((response) => res.send(response.data.access_token));
+});
+
+app.post(`/naver/userinfo`, (req, res) => {
+  const { naverAccessToken } = req.body;
+  axios
+    .get(`https://openapi.naver.com/v1/nid/me`, {
+      headers: {
+        Authorization: `Bearer ${naverAccessToken}`,
+      },
+    })
+    .then((response) => res.send(response.data.response));
+});
+
+app.delete(`/naver/logout`, (req, res) => {
+  const { naverAccessToken } = req.body;
+  axios
+    .post(
+      `https://nid.naver.com/oauth2.0/token?grant_type=delete&client_id=${naverClientId}&client_secret=${naverClientSecret}&access_token=${naverAccessToken}&service_provider=NAVER`
     )
     .then((response) => res.send(`logout success`));
 });
