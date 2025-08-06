@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OAuth 실습</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>OAuth 실습</h1>
+    <div>
+      <button class="login_button" id="kakao">
+        <img src="./src/assets/kakao.png" alt="kakao logo" />
+      </button>
+      <button class="login_button" id="naver">
+        <img src="./src/assets/naver.png" alt="naver logo" />
+      </button>
+    </div>
+    <main>
+      <img alt="사용자 프로필 사진" id="user_img" />
+      <div>user name : <span id="user_name"></span></div>
+      <button id="logout_button">logout</button>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="login.js"></script>
+  </body>
+</html>

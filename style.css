@@ -1,0 +1,56 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 20px;
+}
+
+.login_button {
+  width: 70px;
+  height: 70px;
+  background-color: white;
+  border: none;
+  border-radius: 50%;
+}
+
+.login_button img {
+  width: 60px;
+  border-radius: 50%;
+}
+
+main {
+  width: 300px;
+  height: 200px;
+  border: 1px solid;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+main img {
+  width: 80px;
+  height: 80px;
+  border: none;
+  border-radius: 50%;
+  background-color: #22435c6f;
+}
+
+#logout_button {
+  width: 260px;
+  height: 40px;
+  border: none;
+  border-radius: 20px;
+  position: absolute;
+  bottom: 20px;
+}
