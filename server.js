@@ -1,8 +1,11 @@
 const express = require(`express`);
 const cors = require(`cors`);
 const axios = require(`axios`);
+const dotenv = require(`dotenv`);
 
-const kakaoClientId = `bc6d1d9f0f0476894392507c5feed8e8`;
+dotenv.config();
+
+const kakaoClientId = process.env.KAKAO_REST_API;
 const redirectUri = `http://localhost:5501`;
 
 const app = express();
